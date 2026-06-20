@@ -1,0 +1,312 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    font-family:'Trebuchet MS',sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #B87333 0%,
+        #F8C8DC 50%,
+        #FFF3E8 100%
+    );
+
+    background-size:200% 200%;
+
+    animation:gradientShift 8s ease infinite;
+}
+
+/* Background Animation */
+
+@keyframes gradientShift{
+
+    0%,100%{
+        background-position:0% 50%;
+    }
+
+    50%{
+        background-position:100% 50%;
+    }
+}
+
+/* Spotlight */
+
+.spotlight{
+
+    position:absolute;
+
+    width:350px;
+    height:350px;
+
+    border-radius:50%;
+
+    background:
+    radial-gradient(
+        circle,
+        rgba(255,255,255,.5),
+        transparent 70%
+    );
+
+    animation:pulse 3s infinite;
+
+    z-index:1;
+}
+
+@keyframes pulse{
+
+    50%{
+        transform:scale(1.1);
+    }
+}
+
+/* Delivery Box */
+
+.delivery-box{
+
+    position:absolute;
+
+    top:-200px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:180px;
+    height:130px;
+
+    background:#8B4513;
+
+    border:4px solid #654321;
+
+    border-radius:15px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    color:white;
+    font-weight:bold;
+
+    z-index:3;
+
+    animation:dropBox 2s forwards;
+}
+
+@keyframes dropBox{
+
+    0%{
+        top:-200px;
+    }
+
+    80%{
+        top:50%;
+        transform:
+        translate(-50%,-50%)
+        scale(1.1);
+    }
+
+    100%{
+        top:50%;
+        transform:
+        translate(-50%,-50%);
+    }
+}
+
+/* Teddy */
+
+.teddy{
+
+    position:absolute;
+
+    font-size:6rem;
+
+    opacity:0;
+
+    z-index:4;
+}
+
+.heart-pillow{
+
+    position:absolute;
+
+    bottom:-10px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    font-size:2rem;
+
+    animation:heartbeat 1s infinite;
+}
+
+@keyframes heartbeat{
+
+    50%{
+        transform:
+        translateX(-50%)
+        scale(1.2);
+    }
+}
+
+/* Teddy Pop */
+
+.show-teddy{
+
+    animation:teddyJump .8s forwards;
+}
+
+@keyframes teddyJump{
+
+    0%{
+        opacity:0;
+        transform:scale(0);
+    }
+
+    60%{
+        opacity:1;
+        transform:scale(1.2);
+    }
+
+    100%{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* Dialogue */
+
+.dialogue-box{
+
+    position:absolute;
+
+    top: 75px;%;
+
+    width:75%;
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:25px;
+
+    text-align:center;
+
+    box-shadow:
+    0 0 20px rgba(0,0,0,.1);
+
+    opacity:0;
+
+    z-index:5;
+}
+
+.dialogue-box h1{
+
+    color:#ff69b4;
+
+    margin-bottom:10px;
+}
+
+.show-message{
+
+    animation:fadeIn 1s forwards;
+}
+
+@keyframes fadeIn{
+
+    to{
+        opacity:1;
+    }
+}
+
+/* Floating Hearts */
+
+.floating-hearts{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+}
+
+.heart{
+
+    position:absolute;
+
+    font-size:2rem;
+
+    animation:floatUp 4s forwards;
+}
+
+@keyframes floatUp{
+
+    from{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+    to{
+        opacity:0;
+        transform:translateY(-200px);
+    }
+}
+
+/* Portal */
+
+#portal{
+
+    position:absolute;
+
+    bottom:60px;
+
+    text-align:center;
+
+    display:none;
+
+    z-index:6;
+}
+
+#portal h2{
+
+    color:#ff69b4;
+
+    margin-bottom:10px;
+}
+
+#portal button{
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:30px;
+
+    background:
+    linear-gradient(
+        45deg,
+        #ff69b4,
+        #ff8dc7
+    );
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+#portal button:hover{
+
+    transform:scale(1.1);
+}

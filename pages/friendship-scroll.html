@@ -1,0 +1,366 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Friendship Scroll 📜</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Georgia',serif;
+}
+
+body{
+
+min-height:100vh;
+
+background:
+linear-gradient(
+135deg,
+#0f172a,
+#111827,
+#1e1b4b
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:30px;
+
+overflow-x:hidden;
+}
+
+.scroll{
+
+width:900px;
+max-width:95%;
+
+background:
+linear-gradient(
+to bottom,
+#fef3c7,
+#fde68a
+);
+
+padding:50px;
+
+border-radius:25px;
+
+box-shadow:
+0 0 40px gold;
+}
+
+h1{
+
+text-align:center;
+
+font-size:3rem;
+
+margin-bottom:25px;
+
+color:#7c2d12;
+}
+
+#letter{
+
+font-size:1.3rem;
+
+line-height:2;
+
+min-height:320px;
+}
+
+.hero-message{
+
+text-align:center;
+
+margin-top:30px;
+
+font-size:1.6rem;
+
+font-weight:bold;
+
+color:#991b1b;
+}
+
+.controls{
+
+margin-top:40px;
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:15px;
+}
+
+button{
+
+padding:14px 22px;
+
+border:none;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-size:1rem;
+
+background:
+linear-gradient(
+45deg,
+#ff69b4,
+#ff8dc7
+);
+
+color:white;
+
+transition:.3s;
+}
+
+button:hover{
+
+transform:
+translateY(-4px)
+scale(1.05);
+}
+
+#secret{
+
+margin-top:30px;
+
+text-align:center;
+
+font-size:1.3rem;
+
+color:#991b1b;
+}
+
+.firework{
+
+position:fixed;
+
+font-size:35px;
+
+animation:explode 2s linear forwards;
+}
+
+@keyframes explode{
+
+0%{
+transform:scale(0);
+opacity:1;
+}
+
+100%{
+transform:scale(4);
+opacity:0;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="scroll">
+
+<h1>📜 Friendship Scroll</h1>
+
+<div id="letter"></div>
+
+<div class="hero-message">
+
+🌟 Get Well Soon Hero 🌟
+
+</div>
+
+<div class="controls">
+
+<button onclick="startFireworks()">
+🎆 Celebrate
+</button>
+
+<button onclick="showSecretMessage()">
+❤️ Secret Message
+</button>
+
+<button onclick="location.href='trivia.html'">
+❓ Trivia
+</button>
+
+<button onclick="location.href='sneakers.html'">
+👟 Sneakers
+</button>
+
+<button onclick="location.href='room.html'">
+🚪 Secret Room
+</button>
+
+<button onclick="location.href='flying-car.html'">
+🚗 Flying Car
+</button>
+
+</div>
+
+<div id="secret"></div>
+
+<audio id="music" loop>
+<source src="../assets/music/friendship.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+const message =
+
+`Dear Best Friend,
+
+This website was built especially for you.
+
+Not because you're sick.
+
+But because you're important.
+
+Everyone faces difficult chapters.
+
+Heroes do.
+Wizards do.
+Champions do.
+
+The strongest people are not those
+who never struggle.
+
+The strongest people are those who
+keep going despite the struggle.
+
+Take your time.
+
+Rest.
+
+Heal.
+
+Laugh when you can.
+
+And remember:
+
+There is an entire friendship-powered
+hero hub waiting to make you smile.
+
+Your comeback story is just beginning.
+
+❤️`;
+
+let i = 0;
+
+function typeWriter(){
+
+if(i < message.length){
+
+document
+.getElementById("letter")
+.innerHTML +=
+message.charAt(i);
+
+i++;
+
+setTimeout(
+typeWriter,
+35
+);
+
+}
+
+}
+
+typeWriter();
+
+function startFireworks(){
+
+for(let i=0;i<50;i++){
+
+let fw =
+document.createElement("div");
+
+fw.className =
+"firework";
+
+fw.innerHTML =
+["🎆","🎇","✨","⭐"]
+[Math.floor(
+Math.random()*4
+)];
+
+fw.style.left =
+Math.random()*100+"vw";
+
+fw.style.top =
+Math.random()*100+"vh";
+
+document.body.appendChild(fw);
+
+setTimeout(()=>{
+fw.remove();
+},2000);
+
+}
+
+}
+
+function toggleMusic(){
+
+const music =
+document.getElementById("music");
+
+if(music.paused){
+
+music.play();
+
+}else{
+
+music.pause();
+
+}
+
+}
+
+function showSecretMessage(){
+
+document
+.getElementById("secret")
+.innerHTML =
+
+`❤️
+
+No matter what happens,
+
+I will always be cheering for you.
+
+You are stronger than you think.
+
+You are loved more than you know.
+
+Now your mission is simple:
+
+GET WELL SOON HERO 🦸✨
+
+❤️`;
+
+}
+
+</script>
+
+</body>
+</html>
+```

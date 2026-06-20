@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Room of Requirement</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+
+background:
+linear-gradient(
+135deg,
+#0f172a,
+#1e1b4b,
+#111827);
+
+color:white;
+
+min-height:100vh;
+
+overflow-x:hidden;
+}
+
+/* LOGIN */
+
+#loginPage{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+align-items:center;
+flex-direction:column;
+}
+
+input{
+
+padding:12px;
+
+width:250px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:10px;
+}
+
+button{
+
+padding:12px 20px;
+
+margin-top:15px;
+
+border:none;
+
+border-radius:20px;
+
+cursor:pointer;
+
+font-size:1rem;
+}
+
+/* ROOM */
+
+#room{
+
+display:none;
+
+padding:40px;
+}
+
+h1{
+
+text-align:center;
+
+margin-bottom:30px;
+}
+
+/* CARDS */
+
+.container{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:20px;
+}
+
+.card{
+
+background:#111827;
+
+padding:25px;
+
+border-radius:20px;
+
+width:320px;
+
+text-align:center;
+
+transition:.3s;
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+box-shadow:
+0 0 25px cyan;
+}
+
+/* MESSAGE BOX */
+
+#messageBox{
+
+margin-top:20px;
+
+font-size:1.1rem;
+}
+
+/* PROGRESS BAR */
+
+.progress{
+
+width:100%;
+
+height:25px;
+
+background:#333;
+
+border-radius:20px;
+
+overflow:hidden;
+
+margin-top:15px;
+}
+
+.fill{
+
+height:100%;
+
+width:75%;
+
+background:cyan;
+}
+
+/* SPARKLES */
+
+.sparkle{
+
+position:fixed;
+
+font-size:24px;
+
+animation:rise 5s linear forwards;
+}
+
+@keyframes rise{
+
+from{
+
+transform:
+translateY(100vh);
+
+opacity:1;
+}
+
+to{
+
+transform:
+translateY(-100px);
+
+opacity:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a
+href="../pages/friendship-scroll.html"
+style="
+position:absolute;
+top:70px;
+left:20px;
+z-index:10;
+display:inline-block;
+padding:10px 20px;
+background:cyan;
+color:#0f172a;
+border-radius:20px;
+text-decoration:none;
+font-weight:bold;">
+
+⬅ Back to menu
+
+</a>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+<h1>🚪 Room of Requirement</h1>
+
+<p>
+Only true friends may enter.
+</p>
+
+<input
+id="password"
+type="password"
+placeholder="Enter Secret Spell">
+
+<button onclick="enterRoom()">
+Unlock Room
+</button>
+
+</div>
+
+<!-- ROOM -->
+
+<div id="room">
+
+<h1>✨ Secret Friendship Vault ✨</h1>
+
+<div class="container">
+
+<!-- MOTIVATION -->
+
+<div class="card">
+
+<h2>🌟 Daily Motivation</h2>
+
+<button onclick="motivation()">
+Reveal Message
+</button>
+
+<div id="motivationText"></div>
+
+</div>
+
+<!-- SURPRISE -->
+
+<div class="card">
+
+<h2>🎁 Surprise Box</h2>
+
+<button onclick="surprise()">
+Open Surprise
+</button>
+
+<div id="surpriseText"></div>
+
+</div>
+
+<!-- HUG -->
+
+<div class="card">
+
+<h2>🤗 Virtual Hug</h2>
+
+<button onclick="hug()">
+Receive Hug
+</button>
+
+<div id="hugText"></div>
+
+</div>
+
+<!-- RECOVERY -->
+
+<div class="card">
+
+<h2>⚡ Recovery Quest</h2>
+
+<p>
+Hero Progress
+</p>
+
+<div class="progress">
+
+<div class="fill"></div>
+
+</div>
+
+<p>
+75% Toward Legendary Comeback
+</p>
+
+</div>
+
+<!-- MEME -->
+
+<div class="card">
+
+<h2>😂 Meme Corner</h2>
+
+<p>
+When life gives you lemons,
+ask Tony Stark to automate them.
+</p>
+
+</div>
+
+<!-- FRIENDSHIP -->
+
+<div class="card">
+
+<h2>❤️ Friendship Vault</h2>
+
+<p>
+
+You are appreciated.
+
+You are loved.
+
+You matter.
+
+And someone built this entire
+website just to make you smile.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* PASSWORD */
+
+function enterRoom(){
+
+let pass=
+document.getElementById(
+"password"
+).value;
+
+if(
+pass==="I NEED A SMILE"
+){
+
+document.getElementById(
+"loginPage"
+).style.display="none";
+
+document.getElementById(
+"room"
+).style.display="block";
+
+startSparkles();
+
+}
+else{
+
+alert(
+"Wrong spell. Try again ⚡"
+);
+
+}
+
+}
+
+/* MOTIVATION */
+
+const motivations=[
+
+"Every hero has a comeback story.",
+
+"You survived every difficult day so far.",
+
+"The world is better because you're in it.",
+
+"Rest now. Great things are coming.",
+
+"Your comeback will be legendary."
+];
+
+function motivation(){
+
+let random=
+
+motivations[
+Math.floor(
+Math.random()*
+motivations.length
+)
+];
+
+document.getElementById(
+"motivationText"
+).innerHTML=random;
+
+}
+
+/* SURPRISE */
+
+const surprises=[
+
+"🎉 Bonus Happiness +100",
+
+"🦸 Iron Man sends his regards",
+
+"⚡ Magical Energy Restored",
+
+"🏰 Hogwarts believes in you",
+
+"❤️ Friendship Shield Activated"
+];
+
+function surprise(){
+
+let random=
+
+surprises[
+Math.floor(
+Math.random()*
+surprises.length
+)
+];
+
+document.getElementById(
+"surpriseText"
+).innerHTML=random;
+
+}
+
+/* HUG */
+
+function hug(){
+
+document.getElementById(
+"hugText"
+).innerHTML=
+
+"🤗 Sending a giant virtual hug...";
+
+}
+
+/* SPARKLES */
+
+function startSparkles(){
+
+setInterval(()=>{
+
+let star=
+document.createElement("div");
+
+star.className="sparkle";
+
+star.innerHTML="✨";
+
+star.style.left=
+Math.random()*100+"vw";
+
+document.body.appendChild(
+star
+);
+
+setTimeout(()=>{
+
+star.remove();
+
+},5000);
+
+},300);
+
+}
+
+</script>
+
+</body>
+
+</html>
+
+<!-- password I NEED A SMILE -->

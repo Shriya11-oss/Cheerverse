@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Flying Car Adventure</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:#000;
+overflow:hidden;
+
+font-family:Arial,sans-serif;
+color:white;
+}
+
+canvas{
+
+display:block;
+
+margin:auto;
+
+background:
+linear-gradient(
+to bottom,
+#0f172a,
+#1e293b,
+#334155);
+}
+
+#ui{
+
+position:absolute;
+
+top:20px;
+left:20px;
+
+font-size:1.2rem;
+
+padding:15px 25px;
+
+background:
+rgba(0,0,0,0.4);
+
+backdrop-filter:
+blur(10px);
+
+border-radius:15px;
+
+border:1px solid cyan;
+
+box-shadow:
+0 0 20px cyan;
+}
+
+#gameOver{
+
+display:none;
+
+position:absolute;
+
+top:50%;
+left:50%;
+
+transform:
+translate(-50%,-50%);
+
+text-align:center;
+
+background:#111827;
+
+padding:30px;
+
+border-radius:20px;
+}
+
+button{
+
+margin-top:20px;
+
+padding:10px 20px;
+
+border:none;
+
+border-radius:20px;
+
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="ui">
+
+🏆 Score:
+<span id="score">0</span>
+
+</div>
+
+<div id="gameOver">
+
+<h1>💀 Dementors Got You!</h1>
+
+<p id="finalScore"></p>
+
+<button onclick="location.reload()">
+Play Again
+</button>
+
+</div>
+
+<a
+href="../pages/friendship-scroll.html"
+style="
+position:absolute;
+top:70px;
+left:20px;
+z-index:10;
+display:inline-block;
+padding:10px 20px;
+background:cyan;
+color:#0f172a;
+border-radius:20px;
+text-decoration:none;
+font-weight:bold;">
+
+⬅ Back to menu
+
+</a>
+
+<canvas
+id="gameCanvas"
+width="900"
+height="600">
+</canvas>
+
+<script>
+
+const canvas=
+document.getElementById(
+"gameCanvas"
+);
+
+const ctx=
+canvas.getContext("2d");
+
+let score=0;
+
+let gameRunning=true;
+
+/* PLAYER */
+
+const player={
+
+x:100,
+y:300,
+
+width:60,
+height:40,
+
+speed:6
+};
+
+/* CONTROLS */
+
+const keys={};
+
+document.addEventListener(
+"keydown",
+e=>keys[e.key]=true
+);
+
+document.addEventListener(
+"keyup",
+e=>keys[e.key]=false
+);
+
+/* COLLECTIBLES */
+
+let snitches=[];
+let reactors=[];
+let dementors=[];
+
+let particles=[];
+let explosions=[];
+
+let bgX=0;
+
+/* SPAWN */
+
+setInterval(()=>{
+
+if(!gameRunning)
+return;
+
+snitches.push({
+
+x:900,
+y:Math.random()*550
+
+});
+
+},1200);
+
+setInterval(()=>{
+
+if(!gameRunning)
+return;
+
+reactors.push({
+
+x:900,
+y:Math.random()*550
+
+});
+
+},3500);
+
+setInterval(()=>{
+
+if(!gameRunning)
+return;
+
+dementors.push({
+
+x:900,
+y:Math.random()*550
+
+});
+
+},1800);
+
+/* COLLISION */
+
+function collision(a,b){
+
+return(
+
+a.x < b.x+40 &&
+a.x+a.width > b.x &&
+a.y < b.y+40 &&
+a.y+a.height > b.y
+
+);
+
+}
+function drawBackground(){
+
+    bgX -= 2;
+
+    if(bgX < -900){
+
+        bgX = 0;
+    }
+
+    ctx.fillStyle = "#0f172a";
+
+    ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    for(let i=0;i<60;i++){
+
+        ctx.fillStyle="white";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            (i*80+bgX)%1000,
+            (i*47)%600,
+            2,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+    }
+}
+
+function createTrail(){
+
+    particles.push({
+
+        x:player.x+20,
+        y:player.y+20,
+
+        size:10,
+        alpha:1
+    });
+
+}
+
+function drawParticles(){
+
+    for(let i=particles.length-1;i>=0;i--){
+
+        let p=particles[i];
+
+        p.x-=4;
+        p.size-=0.2;
+        p.alpha-=0.02;
+
+        ctx.globalAlpha=p.alpha;
+
+        ctx.fillStyle="cyan";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        ctx.globalAlpha=1;
+
+        if(p.alpha<=0){
+
+            particles.splice(i,1);
+        }
+    }
+}
+
+function explode(x,y){
+
+    for(let i=0;i<15;i++){
+
+        explosions.push({
+
+            x:x,
+            y:y,
+
+            dx:(Math.random()-0.5)*8,
+            dy:(Math.random()-0.5)*8,
+
+            life:40
+        });
+    }
+}
+
+function drawExplosions(){
+
+    for(let i=explosions.length-1;i>=0;i--){
+
+        let e=explosions[i];
+
+        e.x+=e.dx;
+        e.y+=e.dy;
+
+        e.life--;
+
+        ctx.fillStyle="gold";
+
+        ctx.beginPath();
+
+        ctx.arc(
+            e.x,
+            e.y,
+            3,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+
+        if(e.life<=0){
+
+            explosions.splice(i,1);
+        }
+    }
+}
+
+/* DRAW PLAYER */
+
+function drawPlayer(){
+
+    let floatOffset=
+    Math.sin(Date.now()*0.01)*5;
+
+    ctx.shadowColor="cyan";
+
+    ctx.shadowBlur=20;
+
+    ctx.font="55px Arial";
+
+    ctx.fillText(
+        "🚗",
+        player.x,
+        player.y+floatOffset
+    );
+
+    ctx.shadowBlur=0;
+}
+
+/* GAME LOOP */
+
+function update(){
+
+if(!gameRunning)
+return;
+
+drawBackground();
+
+/* CONTROLS */
+
+if(keys["ArrowUp"])
+player.y-=player.speed;
+
+if(keys["ArrowDown"])
+player.y+=player.speed;
+
+if(keys["ArrowLeft"])
+player.x-=player.speed;
+
+if(keys["ArrowRight"])
+player.x+=player.speed;
+
+/* BOUNDS */
+
+if(player.x<0)
+player.x=0;
+
+if(player.y<40)
+player.y=40;
+
+if(player.x>840)
+player.x=840;
+
+if(player.y>560)
+player.y=560;
+
+/* DRAW PLAYER */
+
+createTrail();
+
+drawParticles();
+
+drawExplosions();
+
+drawPlayer();
+
+/* SNITCHES */
+
+ctx.font="30px Arial";
+
+for(let i=snitches.length-1;
+i>=0;
+i--){
+
+let s=snitches[i];
+
+s.x-=5;
+
+ctx.fillText(
+"✨",
+s.x,
+s.y
+);
+
+if(collision(player,s)){
+
+score+=10;
+
+explode(
+    s.x,
+    s.y
+);
+
+document.getElementById(
+"score"
+).innerText=score;
+
+snitches.splice(i,1);
+
+continue;
+}
+
+if(s.x<0){
+
+snitches.splice(i,1);
+
+}
+
+}
+
+/* REACTORS */
+
+for(let i=reactors.length-1;
+i>=0;
+i--){
+
+let r=reactors[i];
+
+r.x-=6;
+
+ctx.fillText(
+"⚡",
+r.x,
+r.y
+);
+
+if(collision(player,r)){
+
+score+=25;
+
+explode(
+    r.x,
+    r.y
+);
+
+document.getElementById(
+"score"
+).innerText=score;
+
+reactors.splice(i,1);
+
+continue;
+}
+
+if(r.x<0){
+
+reactors.splice(i,1);
+
+}
+
+}
+
+/* DEMENTORS */
+
+for(let i=dementors.length-1;
+i>=0;
+i--){
+
+let d=dementors[i];
+
+d.x-=8;
+
+ctx.fillText(
+"👻",
+d.x,
+d.y
+);
+
+if(collision(player,d)){
+
+endGame();
+
+}
+
+if(d.x<0){
+
+dementors.splice(i,1);
+
+}
+
+}
+
+requestAnimationFrame(
+update
+);
+
+}
+
+function endGame(){
+
+gameRunning=false;
+
+document.getElementById(
+"gameOver"
+).style.display=
+"block";
+
+document.getElementById(
+"finalScore"
+).innerHTML=
+
+"Final Score: "+score;
+
+}
+
+update();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Magic Sneaker Showcase</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:Arial, sans-serif;
+
+    background:#080b14;
+
+    color:white;
+
+    min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+
+    text-align:center;
+
+    padding:50px;
+}
+
+header h1{
+
+    font-size:3rem;
+
+    color:#00eaff;
+
+    text-shadow:
+    0 0 15px #00eaff;
+}
+
+header p{
+
+    margin-top:10px;
+
+    color:#ddd;
+}
+
+/* CARDS */
+
+.gallery{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:30px;
+
+    padding:40px;
+}
+
+.card{
+
+    width:280px;
+
+    background:#141b2d;
+
+    border-radius:20px;
+
+    padding:20px;
+
+    text-align:center;
+
+    transition:.5s;
+}
+
+.card:hover{
+
+    transform:
+    translateY(-12px)
+    rotate(2deg);
+
+    box-shadow:
+    0 0 25px cyan;
+}
+
+/* SHOE */
+
+.shoe{
+
+    font-size:100px;
+
+    margin:20px 0;
+
+    transition:.5s;
+}
+
+.card:hover .shoe{
+
+    transform:
+    rotate(-15deg)
+    scale(1.1);
+}
+
+.card h2{
+
+    margin-bottom:10px;
+}
+
+/* BUTTON */
+
+.vote-btn{
+
+    margin-top:15px;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    background:cyan;
+
+    font-weight:bold;
+}
+
+/* SCOREBOARD */
+
+.scoreboard{
+
+    text-align:center;
+
+    padding:30px;
+}
+
+.scoreboard h2{
+
+    margin-bottom:20px;
+}
+
+.vote-line{
+
+    margin:15px;
+}
+
+.bar{
+
+    width:300px;
+
+    height:20px;
+
+    background:#333;
+
+    margin:auto;
+
+    border-radius:20px;
+
+    overflow:hidden;
+}
+
+.fill{
+
+    height:100%;
+
+    width:0;
+
+    background:cyan;
+}
+
+/* PARTICLES */
+
+.particle{
+
+    position:fixed;
+
+    color:cyan;
+
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+
+    from{
+
+        transform:
+        translateY(100vh);
+
+        opacity:1;
+    }
+
+    to{
+
+        transform:
+        translateY(-100px);
+
+        opacity:0;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a
+href="../pages/friendship-scroll.html"
+style="
+position:absolute;
+top:90px;
+left:10px;
+z-index:10;
+display:inline-block;
+padding:10px 20px;
+background:cyan;
+color:#0f172a;
+border-radius:20px;
+text-decoration:none;
+font-weight:bold;">
+
+⬅ Back to menu
+
+</a>
+
+<header>
+
+    <h1>👟 Magic Sneaker Showcase</h1>
+
+    <p>
+        Vote for the coolest enchanted sneaker.
+    </p>
+
+</header>
+
+<div class="gallery">
+
+    <!-- IRON MAN -->
+
+    <div class="card">
+
+        <div class="shoe">👟</div>
+
+        <h2>Iron Man MK-85</h2>
+
+        <p>
+            Powered by Arc Reactor Energy.
+        </p>
+
+        <button
+        class="vote-btn"
+        onclick="vote('ironman')">
+
+            Vote
+
+        </button>
+
+    </div>
+
+    <!-- PATRONUS -->
+
+    <div class="card">
+
+        <div class="shoe">🦌</div>
+
+        <h2>Patronus Runner</h2>
+
+        <p>
+            Glows when danger approaches.
+        </p>
+
+        <button
+        class="vote-btn"
+        onclick="vote('patronus')">
+
+            Vote
+
+        </button>
+
+    </div>
+
+    <!-- HOGWARTS -->
+
+    <div class="card">
+
+        <div class="shoe">⚡</div>
+
+        <h2>Hogwarts Air</h2>
+
+        <p>
+            Makes you feel magical.
+        </p>
+
+        <button
+        class="vote-btn"
+        onclick="vote('hogwarts')">
+
+            Vote
+
+        </button>
+
+    </div>
+
+</div>
+
+<div style="text-align:center; padding:20px 0;">
+
+<a
+href="friendship-scroll.html"
+style="
+display:inline-block;
+padding:12px 20px;
+background:cyan;
+color:#0f172a;
+border-radius:20px;
+text-decoration:none;
+font-weight:bold;">
+
+⬅ Back to menu
+
+</a>
+
+</div>
+
+<!-- SCOREBOARD -->
+
+<section class="scoreboard">
+
+    <h2>🗳️ Live Votes</h2>
+
+    <div class="vote-line">
+
+        Iron Man
+
+        <div class="bar">
+            <div id="ironBar"
+                 class="fill"></div>
+        </div>
+
+    </div>
+
+    <div class="vote-line">
+
+        Patronus
+
+        <div class="bar">
+            <div id="patronusBar"
+                 class="fill"></div>
+        </div>
+
+    </div>
+
+    <div class="vote-line">
+
+        Hogwarts
+
+        <div class="bar">
+            <div id="hogwartsBar"
+                 class="fill"></div>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+let votes = {
+
+    ironman:0,
+    patronus:0,
+    hogwarts:0
+};
+
+function vote(type){
+
+    votes[type]++;
+
+    updateBars();
+}
+
+function updateBars(){
+
+    let total=
+
+    votes.ironman+
+    votes.patronus+
+    votes.hogwarts;
+
+    if(total===0)
+    return;
+
+    document
+    .getElementById("ironBar")
+    .style.width=
+
+    (votes.ironman/total)*100
+    +"%";
+
+    document
+    .getElementById("patronusBar")
+    .style.width=
+
+    (votes.patronus/total)*100
+    +"%";
+
+    document
+    .getElementById("hogwartsBar")
+    .style.width=
+
+    (votes.hogwarts/total)*100
+    +"%";
+}
+
+/* PARTICLES */
+
+setInterval(()=>{
+
+    let p=
+    document.createElement("div");
+
+    p.innerHTML="✨";
+
+    p.classList.add(
+        "particle"
+    );
+
+    p.style.left=
+    Math.random()*100+"vw";
+
+    document.body.appendChild(p);
+
+    setTimeout(()=>{
+
+        p.remove();
+
+    },4000);
+
+},400);
+
+</script>
+
+</body>
+</html>
